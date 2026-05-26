@@ -1,7 +1,6 @@
 <div class="bg-white rounded-xl shadow-sm overflow-hidden">
     <div class="p-5">
         <div class="flex items-start gap-4">
-            <!-- Foto Usaha (klik untuk lihat besar) -->
             <div class="shrink-0">
                 @if($mitra->foto_usaha)
                     <img src="{{ asset('storage/' . $mitra->foto_usaha) }}"
@@ -9,11 +8,12 @@
                          alt="Foto usaha"
                          onclick="openFoto('{{ asset('storage/' . $mitra->foto_usaha) }}')">
                 @else
-                    <div class="w-24 h-24 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400 text-2xl border border-gray-200">🏪</div>
+                    <div class="w-24 h-24 bg-gray-100 rounded-lg flex items-center justify-center border border-gray-200">
+                        <i class="ti ti-building-store text-gray-400 text-3xl"></i>
+                    </div>
                 @endif
             </div>
 
-            <!-- Info Utama -->
             <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between mb-1">
                     <h3 class="font-semibold text-gray-800 text-base">{{ $mitra->user->name }}</h3>
@@ -29,25 +29,24 @@
                 @endif
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1 mt-2 text-sm">
-                    <div class="flex items-center gap-1 text-gray-600">
-                        <span class="text-gray-400">📧</span> {{ $mitra->user->email }}
+                    <div class="flex items-center gap-2 text-gray-600">
+                        <i class="ti ti-mail text-blue-500"></i> {{ $mitra->user->email }}
                     </div>
-                    <div class="flex items-center gap-1 text-gray-600">
-                        <span class="text-gray-400">📱</span> {{ $mitra->user->phone ?? '-' }}
+                    <div class="flex items-center gap-2 text-gray-600">
+                        <i class="ti ti-phone text-emerald-500"></i> {{ $mitra->user->phone ?? '-' }}
                     </div>
-                    <div class="flex items-start gap-1 text-gray-600 md:col-span-2">
-                        <span class="text-gray-400">📍</span> {{ $mitra->alamat }}
+                    <div class="flex items-start gap-2 text-gray-600 md:col-span-2">
+                        <i class="ti ti-map-pin text-red-500 shrink-0 mt-0.5"></i> {{ $mitra->alamat }}
                     </div>
                     @if($mitra->latitude && $mitra->longitude)
-                    <div class="flex items-center gap-1 text-gray-500 text-xs">
-                        <span class="text-gray-400">🗺️</span> {{ $mitra->latitude }}, {{ $mitra->longitude }}
+                    <div class="flex items-center gap-2 text-gray-500 text-xs">
+                        <i class="ti ti-map-2 text-violet-500"></i> {{ $mitra->latitude }}, {{ $mitra->longitude }}
                     </div>
                     @endif
                 </div>
             </div>
         </div>
 
-        <!-- Detail Tambahan -->
         <div class="mt-4 pt-4 border-t border-gray-100 grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
             <div>
                 <p class="text-xs text-gray-400">Layanan</p>
@@ -61,25 +60,24 @@
             </div>
             <div>
                 <p class="text-xs text-gray-400">Jam Operasional</p>
-                <p class="font-medium text-gray-700 mt-1">{{ $mitra->jam_buka ?? '-' }} - {{ $mitra->jam_tutup ?? '-' }}</p>
+                <p class="font-medium text-gray-700 mt-1 flex items-center gap-1"><i class="ti ti-clock text-amber-500 text-xs"></i> {{ $mitra->jam_buka ?? '-' }} - {{ $mitra->jam_tutup ?? '-' }}</p>
             </div>
             <div>
                 <p class="text-xs text-gray-400">Rating</p>
-                <p class="font-medium text-gray-700 mt-1">⭐ {{ number_format($mitra->rating, 1) }} ({{ $mitra->total_layanan }} layanan)</p>
+                <p class="font-medium text-gray-700 mt-1 flex items-center gap-1"><i class="ti ti-star-filled text-amber-500 text-xs"></i> {{ number_format($mitra->rating, 1) }} ({{ $mitra->total_layanan }} layanan)</p>
             </div>
             <div>
                 <p class="text-xs text-gray-400">Langganan s/d</p>
-                <p class="font-medium text-gray-700 mt-1">{{ $mitra->subscription_sampai?->format('d M Y') ?? '-' }}</p>
+                <p class="font-medium text-gray-700 mt-1 flex items-center gap-1"><i class="ti ti-calendar text-cyan-500 text-xs"></i> {{ $mitra->subscription_sampai?->format('d M Y') ?? '-' }}</p>
             </div>
         </div>
 
-        <!-- Info Pembayaran -->
         @php
             $pembayaranTerakhir = $mitra->pembayarans()->latest()->first();
         @endphp
         @if($pembayaranTerakhir)
         <div class="mt-4 pt-4 border-t border-gray-100">
-            <p class="text-xs text-gray-400 mb-2">💰 Pembayaran Terakhir</p>
+            <p class="text-xs text-gray-400 mb-2 flex items-center gap-1"><i class="ti ti-cash text-emerald-500"></i> Pembayaran Terakhir</p>
             <div class="flex items-center gap-4 text-sm">
                 <span class="px-2 py-1 rounded-full text-xs {{ match($pembayaranTerakhir->status) {
                     'lunas' => 'bg-green-100 text-green-700',
@@ -98,22 +96,21 @@
         </div>
         @else
         <div class="mt-4 pt-4 border-t border-gray-100">
-            <p class="text-xs text-red-500">⚠️ Belum ada pembayaran</p>
+            <p class="text-xs text-red-500 flex items-center gap-1"><i class="ti ti-alert-triangle"></i> Belum ada pembayaran</p>
         </div>
         @endif
 
-        <!-- Aksi -->
         <div class="mt-4 pt-3 border-t border-gray-100 flex gap-2">
             @if($mitra->status === 'pending')
                 <form method="POST" action="/admin/mitra/{{ $mitra->id }}/verifikasi">
                     @csrf
-                    <button class="text-sm bg-green-500 hover:bg-green-600 text-white px-4 py-1.5 rounded-lg transition">✓ Verifikasi</button>
+                    <button class="text-sm bg-green-500 hover:bg-green-600 text-white px-4 py-1.5 rounded-lg transition flex items-center gap-1"><i class="ti ti-check"></i> Verifikasi</button>
                 </form>
             @endif
             @if($mitra->status === 'aktif')
                 <form method="POST" action="/admin/mitra/{{ $mitra->id }}/nonaktif">
                     @csrf
-                    <button class="text-sm bg-red-500 hover:bg-red-600 text-white px-4 py-1.5 rounded-lg transition">✗ Nonaktifkan</button>
+                    <button class="text-sm bg-red-500 hover:bg-red-600 text-white px-4 py-1.5 rounded-lg transition flex items-center gap-1"><i class="ti ti-x"></i> Nonaktifkan</button>
                 </form>
             @endif
             <p class="text-xs text-gray-400 self-center ml-auto">Terdaftar: {{ $mitra->created_at->format('d M Y, H:i') }}</p>

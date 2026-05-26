@@ -2,7 +2,7 @@
 @section('title', 'Saldo')
 
 @section('content')
-<h2 class="font-semibold text-gray-800 text-lg mb-4">💰 Saldo Kamu</h2>
+<h2 class="font-semibold text-gray-800 text-lg mb-4 flex items-center gap-2"><x-icon-box icon="wallet" color="emerald" size="sm" rounded="lg" /> Saldo Kamu</h2>
 
 <!-- Saldo -->
 <div class="bg-white rounded-xl shadow-sm p-5 mb-4 text-center">
@@ -33,7 +33,7 @@
     <div class="bg-white rounded-lg shadow-sm p-3 mb-2 flex items-center justify-between">
         <div>
             <p class="text-sm font-medium text-gray-800">
-                {{ $item->jenis === 'masuk' ? '➕' : '➖' }}
+                <i class="ti ti-{{ $item->jenis === 'masuk' ? 'circle-plus' : 'circle-minus' }} {{ $item->jenis === 'masuk' ? 'text-emerald-500' : 'text-red-500' }}"></i>
                 {{ $item->keterangan ?? ucfirst($item->jenis) }}
             </p>
             <p class="text-xs text-gray-500">{{ $item->created_at->format('d M Y, H:i') }}</p>
@@ -44,7 +44,7 @@
             </p>
             @if($item->jenis === 'pencairan')
                 <span class="text-xs {{ $item->status === 'selesai' ? 'text-green-500' : 'text-yellow-500' }}">
-                    {{ $item->status === 'selesai' ? '✓ Ditransfer' : '⏳ Proses' }}
+                    @if($item->status === 'selesai')<span class="inline-flex items-center gap-1"><i class="ti ti-check text-emerald-500"></i> Ditransfer</span>@else<span class="inline-flex items-center gap-1"><i class="ti ti-clock text-amber-500"></i> Proses</span>@endif
                 </span>
             @endif
         </div>

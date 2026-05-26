@@ -22,16 +22,18 @@
                     <p class="text-sm text-gray-500 mt-0.5">Berlaku sampai: <span class="font-medium text-gray-700">{{ $mitra->subscription_sampai->format('d M Y') }}</span></p>
                     @php $sisaHari = now()->diffInDays($mitra->subscription_sampai, false); @endphp
                     @if($sisaHari <= 7)
-                        <p class="text-xs text-amber-600 font-medium mt-1">⚠️ Sisa {{ $sisaHari }} hari</p>
+                        <p class="text-xs text-amber-600 font-medium mt-1 flex items-center gap-1"><i class="ti ti-alert-triangle"></i> Sisa {{ $sisaHari }} hari</p>
                     @endif
                 @else
                     <p class="text-xl font-bold text-red-600 mt-1">Tidak Aktif</p>
                     <p class="text-sm text-gray-500 mt-0.5">Langganan sudah berakhir</p>
                 @endif
             </div>
-            <div class="w-14 h-14 rounded-2xl {{ ($mitra->subscription_sampai && $mitra->subscription_sampai >= now()) ? 'bg-emerald-50' : 'bg-red-50' }} flex items-center justify-center text-2xl">
-                {{ ($mitra->subscription_sampai && $mitra->subscription_sampai >= now()) ? '✅' : '❌' }}
-            </div>
+            @if($mitra->subscription_sampai && $mitra->subscription_sampai >= now())
+                <x-icon-box icon="circle-check" color="emerald" size="md" rounded="lg" />
+            @else
+                <x-icon-box icon="circle-x" color="red" size="md" rounded="lg" />
+            @endif
         </div>
     </div>
 
@@ -47,7 +49,7 @@
             <ul class="space-y-2.5">
                 @foreach(['Akses database pelanggan BANGBAN', 'GPS & pemetaan digital real-time', 'Terima pesanan dari pengguna terdekat', 'Profil mitra terverifikasi di aplikasi', 'Pencairan saldo online'] as $benefit)
                 <li class="flex items-center gap-3 text-sm text-gray-600">
-                    <span class="w-5 h-5 bg-red-100 rounded-full flex items-center justify-center text-red-600 text-xs font-bold">✓</span>
+                    <span class="w-5 h-5 bg-red-100 rounded-full flex items-center justify-center text-red-600"><i class="ti ti-check text-xs"></i></span>
                     {{ $benefit }}
                 </li>
                 @endforeach

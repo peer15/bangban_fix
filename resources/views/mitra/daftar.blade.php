@@ -1,28 +1,34 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="h-full">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Daftar Mitra - BANGBAN</title>
+    @include('partials.theme-init')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
-<body class="bg-gray-50 min-h-screen font-sans py-8 px-4">
+<body class="bangban-app min-h-screen font-sans py-8 px-4 text-slate-800 dark:text-slate-100">
+@include('partials.mesh-background')
+<div class="fixed top-4 right-4 z-50">
+    <x-theme-toggle />
+</div>
     <div class="max-w-sm mx-auto">
         <div class="text-center mb-6">
             <img src="/logo.jpg" alt="BANGBAN" class="h-14 w-14 object-cover mx-auto mb-2">
-            <h1 class="text-2xl font-bold text-orange-500">BANGBAN</h1>
-            <p class="text-gray-500 text-sm mt-1">Daftar sebagai Mitra Teknisi</p>
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">BANGBAN</h1>
+            <p class="text-slate-500 text-sm mt-1">Daftar sebagai Mitra Teknisi</p>
         </div>
 
-        <div class="bg-orange-50 border border-orange-200 rounded-xl p-4 mb-6">
-            <h3 class="font-semibold text-orange-800 text-sm mb-2">Keuntungan Mitra</h3>
-            <ul class="text-sm text-orange-700 space-y-1">
-                <li>✓ Dapat pelanggan baru otomatis</li>
-                <li>✓ Biaya pendaftaran Rp 250.000</li>
-                <li>✓ Langganan bulanan Rp 150.000</li>
-                <li>✓ Termasuk starter kit alat tambal</li>
+        <div class="glass-card bg-cyan-500/10 border border-cyan-500/20 p-4 mb-6">
+            <h3 class="font-semibold text-cyan-800 dark:text-cyan-300 text-sm mb-2">Keuntungan Mitra</h3>
+            <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2">
+                <li class="flex items-center gap-2"><i class="ti ti-check text-cyan-600"></i> Dapat pelanggan baru otomatis</li>
+                <li class="flex items-center gap-2"><i class="ti ti-check text-cyan-600"></i> Biaya pendaftaran Rp 250.000</li>
+                <li class="flex items-center gap-2"><i class="ti ti-check text-cyan-600"></i> Langganan bulanan Rp 150.000</li>
+                <li class="flex items-center gap-2"><i class="ti ti-check text-cyan-600"></i> Termasuk starter kit alat tambal</li>
             </ul>
         </div>
 
@@ -36,7 +42,7 @@
             </div>
         @endif
 
-        <form method="POST" action="/daftar-mitra" enctype="multipart/form-data" class="bg-white rounded-xl shadow-sm p-6 space-y-4">
+        <form method="POST" action="/daftar-mitra" enctype="multipart/form-data" class="glass-card p-6 space-y-4">
             @csrf
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
@@ -88,10 +94,10 @@
                 <!-- Tab Switch -->
                 <div class="flex rounded-lg border border-gray-200 overflow-hidden mb-3">
                     <button type="button" id="tab-map" onclick="switchTab('map')" class="flex-1 py-2 text-xs font-medium bg-orange-500 text-white transition">
-                        📍 Pilih dari Peta
+                        <i class="ti ti-map-pin"></i> Pilih dari Peta
                     </button>
                     <button type="button" id="tab-manual" onclick="switchTab('manual')" class="flex-1 py-2 text-xs font-medium bg-white text-gray-600 transition">
-                        ✏️ Input Koordinat
+                        <i class="ti ti-pencil"></i> Input Koordinat
                     </button>
                 </div>
 
@@ -101,7 +107,7 @@
                     <div class="flex items-center justify-between mt-1">
                         <p class="text-xs text-gray-400">Klik peta untuk menentukan lokasi</p>
                         <button type="button" onclick="goToMyLocation()" class="text-xs bg-blue-500 hover:bg-blue-600 text-white px-2.5 py-1 rounded-full transition flex items-center gap-1">
-                            📍 Lokasi Saya
+                            <i class="ti ti-current-location"></i> Lokasi Saya
                         </button>
                     </div>
                 </div>
@@ -127,7 +133,7 @@
 
                 <!-- Koordinat terpilih -->
                 <div id="coords-display" class="mt-2 text-xs text-green-600 font-medium hidden">
-                    ✓ Lokasi terpilih: <span id="coords-text"></span>
+                    <span class="inline-flex items-center gap-1"><i class="ti ti-check text-emerald-500"></i> Lokasi terpilih:</span> <span id="coords-text"></span>
                 </div>
             </div>
 

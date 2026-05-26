@@ -24,7 +24,7 @@
             </div>
         @empty
             <div class="text-center py-12">
-                <div class="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3 text-xl">📋</div>
+                <x-icon-box icon="clipboard-list" color="slate" size="md" rounded="full" class="mx-auto mb-3" />
                 <p class="text-gray-500 text-sm">Belum ada riwayat layanan</p>
             </div>
         @endforelse

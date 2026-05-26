@@ -49,7 +49,7 @@
         </a>
     @empty
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-12 text-center">
-            <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">💬</div>
+            <x-icon-box icon="message-circle" color="cyan" size="lg" rounded="full" class="mx-auto mb-4" />
             <p class="text-gray-500 text-sm font-medium">Belum ada percakapan</p>
             <p class="text-gray-400 text-xs mt-1">Chat akan muncul setelah mitra menerima pesanan kamu</p>
         </div>

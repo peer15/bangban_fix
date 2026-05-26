@@ -28,7 +28,7 @@
             <!-- Order info -->
             <div class="flex justify-center mb-4">
                 <div class="bg-white border border-gray-200 rounded-xl px-4 py-2 text-xs text-gray-500 text-center shadow-sm">
-                    🔧 {{ $pesanan->nama_layanan }} • Rp {{ number_format($pesanan->total_biaya, 0, ',', '.') }} • {{ $pesanan->pembayaran === 'tunai' ? 'COD' : 'Online' }}
+                    <i class="ti ti-tool text-orange-500"></i> {{ $pesanan->nama_layanan }} • Rp {{ number_format($pesanan->total_biaya, 0, ',', '.') }} • {{ $pesanan->pembayaran === 'tunai' ? 'COD' : 'Online' }}
                 </div>
             </div>
 
@@ -40,7 +40,7 @@
                             <div class="bg-red-600 text-white px-4 py-2.5 rounded-2xl rounded-br-md shadow-sm">
                                 <p class="text-sm">{{ $chat->message }}</p>
                             </div>
-                            <p class="text-[10px] text-gray-400 text-right mt-1 mr-1">{{ $chat->created_at->format('H:i') }} @if($chat->is_read) ✓✓ @endif</p>
+                            <p class="text-[10px] text-gray-400 text-right mt-1 mr-1 flex items-center justify-end gap-0.5">{{ $chat->created_at->format('H:i') }} @if($chat->is_read)<i class="ti ti-checks text-cyan-500"></i>@endif</p>
                         </div>
                     </div>
                 @else
@@ -89,10 +89,10 @@ setInterval(function() {
 }, 3000);
 
 function renderMessages(messages) {
-    let html = '<div class="flex justify-center mb-4"><div class="bg-white border border-gray-200 rounded-xl px-4 py-2 text-xs text-gray-500 text-center shadow-sm">🔧 {{ $pesanan->nama_layanan }} • Rp {{ number_format($pesanan->total_biaya, 0, ",", ".") }} • {{ $pesanan->pembayaran === "tunai" ? "COD" : "Online" }}</div></div>';
+    let html = '<div class="flex justify-center mb-4"><div class="bg-white border border-gray-200 rounded-xl px-4 py-2 text-xs text-gray-500 text-center shadow-sm flex items-center justify-center gap-1"><i class="ti ti-tool text-orange-500"></i> {{ $pesanan->nama_layanan }} • Rp {{ number_format($pesanan->total_biaya, 0, ",", ".") }} • {{ $pesanan->pembayaran === "tunai" ? "COD" : "Online" }}</div></div>';
     messages.forEach(msg => {
         if (msg.sender_role === 'mitra') {
-            html += `<div class="flex justify-end"><div class="max-w-[75%]"><div class="bg-red-600 text-white px-4 py-2.5 rounded-2xl rounded-br-md shadow-sm"><p class="text-sm">${escHtml(msg.message)}</p></div><p class="text-[10px] text-gray-400 text-right mt-1 mr-1">${msg.time} ${msg.is_read ? '✓✓' : ''}</p></div></div>`;
+            html += `<div class="flex justify-end"><div class="max-w-[75%]"><div class="bg-red-600 text-white px-4 py-2.5 rounded-2xl rounded-br-md shadow-sm"><p class="text-sm">${escHtml(msg.message)}</p></div><p class="text-[10px] text-gray-400 text-right mt-1 mr-1 flex items-center justify-end gap-0.5">${msg.time} ${msg.is_read ? '<i class="ti ti-checks text-cyan-500"></i>' : ''}</p></div></div>`;
         } else {
             html += `<div class="flex justify-start"><div class="max-w-[75%]"><div class="bg-white border border-gray-200 px-4 py-2.5 rounded-2xl rounded-bl-md shadow-sm"><p class="text-sm text-gray-800">${escHtml(msg.message)}</p></div><p class="text-[10px] text-gray-400 mt-1 ml-1">${msg.time}</p></div></div>`;
         }

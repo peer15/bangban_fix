@@ -32,7 +32,7 @@
         <!-- Quick Actions -->
         <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-2">
             <a href="/riwayat" class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition group">
-                <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-lg group-hover:scale-110 transition">📋</div>
+                <x-icon-box icon="history" color="blue" size="sm" rounded="lg" class="group-hover:scale-110 transition-transform" />
                 <div class="flex-1">
                     <p class="text-sm font-medium text-slate-800">Riwayat Pesanan</p>
                     <p class="text-xs text-slate-500">Lihat semua pesanan kamu</p>
@@ -40,7 +40,7 @@
                 <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </a>
             <a href="/sos" class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition group">
-                <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center text-lg group-hover:scale-110 transition">🆘</div>
+                <x-icon-box icon="alert-triangle" color="red" size="sm" rounded="lg" class="group-hover:scale-110 transition-transform" />
                 <div class="flex-1">
                     <p class="text-sm font-medium text-slate-800">SOS Darurat</p>
                     <p class="text-xs text-slate-500">Bantuan darurat 24 jam</p>
@@ -50,7 +50,7 @@
             <form method="POST" action="/logout">
                 @csrf
                 <button type="submit" class="flex items-center gap-3 p-3 rounded-xl hover:bg-red-50 transition w-full text-left group">
-                    <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center text-lg group-hover:scale-110 transition">🚪</div>
+                    <x-icon-box icon="logout" color="red" size="sm" rounded="lg" class="group-hover:scale-110 transition-transform" />
                     <div class="flex-1">
                         <p class="text-sm font-medium text-red-600">Keluar Akun</p>
                         <p class="text-xs text-red-400">Logout dari aplikasi</p>

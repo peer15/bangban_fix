@@ -2,7 +2,7 @@
 @section('title', 'Mitra Pending')
 
 @section('content')
-<h2 class="text-xl font-semibold text-gray-800 mb-6">⏳ Menunggu Verifikasi</h2>
+<h2 class="text-xl font-semibold text-gray-800 mb-6 flex items-center gap-2"><x-icon-box icon="clock-hour-4" color="amber" size="sm" rounded="lg" /> Menunggu Verifikasi</h2>
 
 @if($mitras->isEmpty())
     <div class="bg-white rounded-xl shadow-sm p-8 text-center text-gray-400">Tidak ada mitra yang menunggu verifikasi.</div>

@@ -2,11 +2,11 @@
 @section('title', 'Pencairan Saldo')
 
 @section('content')
-<h2 class="text-xl font-semibold text-gray-800 mb-6">💸 Pencairan Saldo Mitra</h2>
+<h2 class="text-xl font-semibold text-gray-800 mb-6 flex items-center gap-2"><x-icon-box icon="cash-banknote" color="emerald" size="sm" rounded="lg" /> Pencairan Saldo Mitra</h2>
 
 @if($pencairanPending->isNotEmpty())
 <div class="mb-6">
-    <h3 class="font-medium text-yellow-700 mb-3">⏳ Menunggu Transfer ({{ $pencairanPending->count() }})</h3>
+    <h3 class="font-medium text-yellow-700 mb-3 flex items-center gap-2"><i class="ti ti-clock-hour-4 text-amber-500"></i> Menunggu Transfer ({{ $pencairanPending->count() }})</h3>
     <div class="bg-white rounded-xl shadow-sm overflow-hidden">
         <table class="w-full text-sm">
             <thead class="bg-gray-50 border-b">
@@ -26,7 +26,7 @@
                         @if($p->mitra->jenis_rekening)
                             <p class="text-xs text-blue-600 mt-1">{{ $p->mitra->jenis_rekening }} • {{ $p->mitra->nomor_rekening }} • a.n {{ $p->mitra->nama_rekening }}</p>
                         @else
-                            <p class="text-xs text-red-500 mt-1">⚠️ Belum isi rekening</p>
+                            <p class="text-xs text-red-500 mt-1 flex items-center gap-1"><i class="ti ti-alert-triangle"></i> Belum isi rekening</p>
                         @endif
                     </td>
                     <td class="px-4 py-3 font-medium text-orange-600">Rp {{ number_format($p->jumlah, 0, ',', '.') }}</td>
@@ -34,7 +34,7 @@
                     <td class="px-4 py-3">
                         <form method="POST" action="/admin/pencairan/{{ $p->id }}/selesai" onsubmit="return confirm('Tandai sudah ditransfer?')">
                             @csrf
-                            <button class="text-sm bg-green-500 hover:bg-green-600 text-white px-3 py-1.5 rounded-lg transition">✓ Sudah Transfer</button>
+                            <button class="text-sm bg-green-500 hover:bg-green-600 text-white px-3 py-1.5 rounded-lg transition inline-flex items-center gap-1"><i class="ti ti-check"></i> Sudah Transfer</button>
                         </form>
                     </td>
                 </tr>

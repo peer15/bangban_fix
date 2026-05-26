@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="text-center mb-6">
-    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-3">✅</div>
+    <x-icon-box icon="circle-check" color="emerald" size="lg" rounded="full" class="mx-auto mb-3" />
     <h2 class="font-semibold text-gray-800 text-lg">Layanan Selesai!</h2>
     <p class="text-sm text-gray-500">Beri rating untuk {{ $pesanan->mitra->user->name }}</p>
 </div>
@@ -12,7 +12,7 @@
     @csrf
     <div class="flex justify-center gap-2 mb-4" id="star-rating">
         @for($i = 1; $i <= 5; $i++)
-            <button type="button" onclick="setRating({{ $i }})" class="text-3xl star text-gray-300 hover:text-yellow-400 transition">★</button>
+            <button type="button" onclick="setRating({{ $i }})" class="star text-3xl text-gray-300 hover:text-amber-400 transition"><i class="ti ti-star-filled"></i></button>
         @endfor
     </div>
     <input type="hidden" name="bintang" id="input-bintang" value="5">
@@ -30,7 +30,7 @@ function setRating(n) {
     currentRating = n;
     document.getElementById('input-bintang').value = n;
     document.querySelectorAll('.star').forEach((s, i) => {
-        s.classList.toggle('text-yellow-400', i < n);
+        s.classList.toggle('text-amber-400', i < n);
         s.classList.toggle('text-gray-300', i >= n);
     });
 }

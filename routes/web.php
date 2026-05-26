@@ -8,6 +8,11 @@ use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
+// Design System Demo (Public)
+Route::get('/design-system', function () {
+    return view('design-system');
+});
+
 // Auth
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

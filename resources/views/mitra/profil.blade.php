@@ -67,14 +67,14 @@
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
             <h3 class="font-semibold text-gray-900 mb-4">Lokasi Usaha</h3>
             <div class="flex rounded-xl border border-gray-200 overflow-hidden mb-3">
-                <button type="button" id="tab-map" onclick="switchTab('map')" class="flex-1 py-2.5 text-xs font-medium bg-red-600 text-white transition">📍 Pilih dari Peta</button>
-                <button type="button" id="tab-manual" onclick="switchTab('manual')" class="flex-1 py-2.5 text-xs font-medium bg-white text-gray-600 transition">✏️ Input Koordinat</button>
+                <button type="button" id="tab-map" onclick="switchTab('map')" class="flex-1 py-2.5 text-xs font-medium bg-red-600 text-white transition flex items-center justify-center gap-1"><i class="ti ti-map-pin"></i> Pilih dari Peta</button>
+                <button type="button" id="tab-manual" onclick="switchTab('manual')" class="flex-1 py-2.5 text-xs font-medium bg-white text-gray-600 transition flex items-center justify-center gap-1"><i class="ti ti-pencil"></i> Input Koordinat</button>
             </div>
             <div id="section-map">
                 <div id="map" class="w-full h-52 rounded-xl border border-gray-200 z-0"></div>
                 <div class="flex items-center justify-between mt-2">
                     <p class="text-xs text-gray-400">Klik peta atau geser marker</p>
-                    <button type="button" onclick="goToMyLocation()" class="text-xs bg-blue-500 hover:bg-blue-600 text-white px-3 py-1.5 rounded-lg transition">📍 Lokasi Saya</button>
+                    <button type="button" onclick="goToMyLocation()" class="text-xs bg-blue-500 hover:bg-blue-600 text-white px-3 py-1.5 rounded-lg transition inline-flex items-center gap-1"><i class="ti ti-current-location"></i> Lokasi Saya</button>
                 </div>
             </div>
             <div id="section-manual" class="hidden">
@@ -86,7 +86,7 @@
             <input type="hidden" name="latitude" id="input-lat" value="{{ $mitra->latitude ?? '' }}">
             <input type="hidden" name="longitude" id="input-lng" value="{{ $mitra->longitude ?? '' }}">
             <div id="coords-display" class="mt-2 text-xs text-red-600 font-medium {{ ($mitra->latitude ?? null) ? '' : 'hidden' }}">
-                ✓ Lokasi: <span id="coords-text">{{ ($mitra->latitude ?? '') . ', ' . ($mitra->longitude ?? '') }}</span>
+                <span class="inline-flex items-center gap-1"><i class="ti ti-check text-emerald-500"></i> Lokasi:</span> <span id="coords-text">{{ ($mitra->latitude ?? '') . ', ' . ($mitra->longitude ?? '') }}</span>
             </div>
         </div>
 

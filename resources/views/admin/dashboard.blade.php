@@ -49,7 +49,7 @@
                     <span class="font-bold text-amber-700">Rp {{ number_format($p->jumlah, 0, ',', '.') }}</span>
                     <form method="POST" action="/admin/pencairan/{{ $p->id }}/selesai" onsubmit="return confirm('Tandai sudah transfer?')">
                         @csrf
-                        <button class="text-xs bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1.5 rounded-lg font-medium transition">✓ Transfer</button>
+                        <button class="text-xs bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1.5 rounded-lg font-medium transition inline-flex items-center gap-1"><i class="ti ti-check"></i> Transfer</button>
                     </form>
                 </div>
             </div>
@@ -62,28 +62,28 @@
 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
     <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 hover:shadow-md transition">
         <div class="flex items-center gap-2 mb-3">
-            <div class="w-9 h-9 bg-blue-50 rounded-xl flex items-center justify-center text-base">👥</div>
+            <x-icon-box icon="users" color="blue" size="xs" rounded="lg" />
         </div>
         <p class="text-2xl font-bold text-slate-900">{{ $totalUser }}</p>
         <p class="text-xs text-slate-500 mt-1">Total Pengguna</p>
     </div>
     <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 hover:shadow-md transition">
         <div class="flex items-center gap-2 mb-3">
-            <div class="w-9 h-9 bg-emerald-50 rounded-xl flex items-center justify-center text-base">👨‍🔧</div>
+            <x-icon-box icon="user-cog" color="emerald" size="xs" rounded="lg" />
         </div>
         <p class="text-2xl font-bold text-emerald-600">{{ $mitraAktif }}</p>
         <p class="text-xs text-slate-500 mt-1">Mitra Aktif</p>
     </div>
     <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 hover:shadow-md transition">
         <div class="flex items-center gap-2 mb-3">
-            <div class="w-9 h-9 bg-amber-50 rounded-xl flex items-center justify-center text-base">⏳</div>
+            <x-icon-box icon="clock-hour-4" color="amber" size="xs" rounded="lg" />
         </div>
         <p class="text-2xl font-bold text-amber-600">{{ $mitraPending }}</p>
         <p class="text-xs text-slate-500 mt-1">Mitra Pending</p>
     </div>
     <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 hover:shadow-md transition">
         <div class="flex items-center gap-2 mb-3">
-            <div class="w-9 h-9 bg-orange-50 rounded-xl flex items-center justify-center text-base">💰</div>
+            <x-icon-box icon="cash" color="orange" size="xs" rounded="lg" />
         </div>
         <p class="text-lg font-bold text-slate-900">Rp {{ number_format($pendapatanBulan / 1000, 0) }}K</p>
         <p class="text-xs text-slate-500 mt-1">Pendapatan Bulan Ini</p>

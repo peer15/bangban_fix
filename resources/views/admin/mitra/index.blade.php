@@ -2,7 +2,7 @@
 @section('title', 'Mitra Aktif')
 
 @section('content')
-<h2 class="text-xl font-semibold text-gray-800 mb-6">✅ Mitra Aktif & Nonaktif</h2>
+<h2 class="text-xl font-semibold text-gray-800 mb-6 flex items-center gap-2"><x-icon-box icon="users" color="emerald" size="sm" rounded="lg" /> Mitra Aktif & Nonaktif</h2>
 
 @if($mitras->isEmpty())
     <div class="bg-white rounded-xl shadow-sm p-8 text-center text-gray-400">Belum ada mitra.</div>

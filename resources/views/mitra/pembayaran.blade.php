@@ -16,7 +16,7 @@
 
     @if($sudahBayar)
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 text-center">
-            <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">✅</div>
+            <x-icon-box icon="circle-check" color="emerald" size="lg" rounded="full" class="mx-auto mb-4" />
             <h2 class="text-xl font-bold text-gray-900">Pembayaran Berhasil!</h2>
             <p class="text-sm text-gray-500 mt-1">Pembayaran pendaftaran kamu sudah lunas</p>
             <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 mt-4">
@@ -27,7 +27,7 @@
         </div>
     @elseif($pendingPayment)
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 text-center">
-            <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">⏳</div>
+            <x-icon-box icon="clock-hour-4" color="amber" size="lg" rounded="full" class="mx-auto mb-4" />
             <h2 class="text-xl font-bold text-gray-900">Menunggu Pembayaran</h2>
             <p class="text-sm text-gray-500 mt-1">Pembayaran kamu sedang diproses</p>
             <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mt-4 text-left">
@@ -41,7 +41,7 @@
         </div>
     @elseif($gagalPayment)
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 text-center">
-            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">❌</div>
+            <x-icon-box icon="circle-x" color="red" size="lg" rounded="full" class="mx-auto mb-4" />
             <h2 class="text-xl font-bold text-gray-900">Pembayaran Gagal</h2>
             <p class="text-sm text-gray-500 mt-1">Pembayaran sebelumnya tidak berhasil</p>
             <div class="bg-red-50 border border-red-200 rounded-xl p-4 mt-4 text-left text-sm text-red-700">
@@ -55,7 +55,7 @@
         </div>
     @else
         <div class="mb-6 text-center">
-            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">💳</div>
+            <x-icon-box icon="credit-card" color="blue" size="lg" rounded="full" class="mx-auto mb-4" />
             <h1 class="text-xl font-bold text-gray-900">Pembayaran Pendaftaran Mitra</h1>
             <p class="text-sm text-gray-500 mt-1">Selesaikan pembayaran untuk mengaktifkan akun</p>
         </div>
@@ -70,11 +70,11 @@
         <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 mb-4">
             <h3 class="font-semibold text-emerald-800 text-sm mb-2">Yang kamu dapatkan:</h3>
             <ul class="text-sm text-emerald-700 space-y-1.5">
-                <li>✓ Starter kit alat tambal ban portabel</li>
-                <li>✓ Akses sistem & database pelanggan (1 bulan)</li>
-                <li>✓ Profil mitra terverifikasi</li>
-                <li>✓ GPS & pemetaan digital</li>
-                <li>✓ Atribut resmi BANGBAN</li>
+                <li class="flex items-center gap-2"><i class="ti ti-check text-emerald-600"></i> Starter kit alat tambal ban portabel</li>
+                <li class="flex items-center gap-2"><i class="ti ti-check text-emerald-600"></i> Akses sistem & database pelanggan (1 bulan)</li>
+                <li class="flex items-center gap-2"><i class="ti ti-check text-emerald-600"></i> Profil mitra terverifikasi</li>
+                <li class="flex items-center gap-2"><i class="ti ti-check text-emerald-600"></i> GPS & pemetaan digital</li>
+                <li class="flex items-center gap-2"><i class="ti ti-check text-emerald-600"></i> Atribut resmi BANGBAN</li>
             </ul>
         </div>
 

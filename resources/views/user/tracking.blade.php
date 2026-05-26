@@ -41,7 +41,7 @@
         <!-- Info card -->
         <div class="w-full bg-orange-50 border border-orange-100 rounded-2xl p-4">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center text-lg">🔧</div>
+                <x-icon-box icon="tool" color="orange" size="sm" rounded="lg" />
                 <div class="flex-1">
                     <p class="text-sm font-medium text-gray-800">{{ $pesanan->nama_layanan }}</p>
                     <p class="text-xs text-gray-500">Rp {{ number_format($pesanan->total_biaya, 0, ',', '.') }} • {{ $pesanan->pembayaran === 'tunai' ? 'COD' : 'Online' }}</p>
@@ -51,7 +51,7 @@
 
         <!-- Tips -->
         <div class="mt-4 text-center">
-            <p class="text-xs text-gray-400">💡 Biasanya mitra merespon dalam 1-3 menit</p>
+            <p class="text-xs text-gray-400 flex items-center justify-center gap-1"><i class="ti ti-bulb text-amber-500"></i> Biasanya mitra merespon dalam 1-3 menit</p>
         </div>
     </div>
 </div>
@@ -70,7 +70,7 @@
             <div class="absolute -top-1 -right-3 w-2 h-2 bg-red-400 rounded-full animate-ping" style="animation-delay: 0.3s"></div>
             <div class="absolute -bottom-1 -left-3 w-2.5 h-2.5 bg-blue-400 rounded-full animate-ping" style="animation-delay: 0.6s"></div>
         </div>
-        <h2 class="text-xl font-bold text-gray-900">Mitra Ditemukan! 🎉</h2>
+        <h2 class="text-xl font-bold text-gray-900 flex items-center justify-center gap-2">Mitra Ditemukan! <i class="ti ti-confetti text-amber-500"></i></h2>
         <p class="text-sm text-gray-500 mt-1">{{ ucfirst(str_replace('_', ' ', $pesanan->status)) }}</p>
     </div>
 
@@ -80,7 +80,7 @@
             $steps = ['mencari_mitra', 'mitra_menuju', 'dikerjakan', 'selesai'];
             $currentIndex = array_search($pesanan->status, $steps);
             $labels = ['Mencari Mitra', 'Mitra Menuju Lokasi', 'Sedang Dikerjakan', 'Selesai'];
-            $icons = ['🔍', '🏍️', '🔧', '✅'];
+            $stepIcons = ['search', 'motorbike', 'tool', 'circle-check'];
         @endphp
         <div class="relative">
             @foreach($labels as $i => $label)
@@ -90,7 +90,13 @@
                     @endif
                     <div class="relative z-10 w-9 h-9 rounded-full flex items-center justify-center text-sm shrink-0
                         {{ $i < $currentIndex ? 'bg-emerald-500 text-white shadow-sm' : ($i === $currentIndex ? 'bg-orange-500 text-white shadow-md shadow-orange-500/30 animate-pulse' : 'bg-gray-100 text-gray-400') }}">
-                        @if($i < $currentIndex) ✓ @elseif($i === $currentIndex) {{ $icons[$i] }} @else {{ $i + 1 }} @endif
+                        @if($i < $currentIndex)
+                            <i class="ti ti-check text-sm"></i>
+                        @elseif($i === $currentIndex)
+                            <i class="ti ti-{{ $stepIcons[$i] }} text-sm"></i>
+                        @else
+                            {{ $i + 1 }}
+                        @endif
                     </div>
                     <div>
                         <p class="text-sm {{ $i <= $currentIndex ? 'font-semibold text-gray-900' : 'text-gray-400' }}">{{ $label }}</p>
@@ -109,7 +115,7 @@
             @if($pesanan->mitra->foto_usaha)
                 <img src="{{ asset('storage/' . $pesanan->mitra->foto_usaha) }}" class="w-16 h-16 rounded-2xl object-cover border-2 border-orange-200 shadow-sm">
             @else
-                <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-600 rounded-2xl flex items-center justify-center text-2xl shadow-sm">👨‍🔧</div>
+                <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-600 rounded-2xl flex items-center justify-center shadow-sm"><i class="ti ti-user-cog text-white text-3xl"></i></div>
             @endif
             <div class="flex-1">
                 <p class="font-bold text-gray-900 text-lg">{{ $pesanan->mitra->user->name }}</p>
@@ -117,7 +123,7 @@
                     <p class="text-xs text-gray-500">{{ $pesanan->mitra->nama_usaha }}</p>
                 @endif
                 <div class="flex items-center gap-2 mt-1">
-                    <span class="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-medium">⭐ {{ number_format($pesanan->mitra->rating, 1) }}</span>
+                    <span class="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-medium inline-flex items-center gap-1"><i class="ti ti-star-filled text-amber-500"></i> {{ number_format($pesanan->mitra->rating, 1) }}</span>
                     <span class="text-xs text-gray-400">{{ $pesanan->mitra->total_layanan }} layanan</span>
                 </div>
             </div>
@@ -125,12 +131,12 @@
 
         <!-- Detail -->
         <div class="space-y-2 text-sm text-gray-600 border-t border-gray-50 pt-3">
-            <p class="flex items-center gap-2"><span>📍</span> {{ $pesanan->mitra->alamat }}</p>
+            <p class="flex items-center gap-2"><i class="ti ti-map-pin text-red-500 shrink-0"></i> {{ $pesanan->mitra->alamat }}</p>
             @if($pesanan->mitra->layanan)
-                <p class="flex items-center gap-2"><span>🔧</span> {{ implode(', ', array_map(fn($l) => match($l) { 'tambal-ban' => 'Tambal Ban', 'isi-angin' => 'Isi Angin', 'ganti-ban' => 'Ganti Ban', default => $l }, $pesanan->mitra->layanan)) }}</p>
+                <p class="flex items-center gap-2"><i class="ti ti-tool text-orange-500 shrink-0"></i> {{ implode(', ', array_map(fn($l) => match($l) { 'tambal-ban' => 'Tambal Ban', 'isi-angin' => 'Isi Angin', 'ganti-ban' => 'Ganti Ban', default => $l }, $pesanan->mitra->layanan)) }}</p>
             @endif
             @if($pesanan->jarak_km)
-                <p class="flex items-center gap-2"><span>📏</span> {{ number_format($pesanan->jarak_km, 1) }} km dari kamu</p>
+                <p class="flex items-center gap-2"><i class="ti ti-ruler text-blue-500 shrink-0"></i> {{ number_format($pesanan->jarak_km, 1) }} km dari kamu</p>
             @endif
         </div>
 
@@ -173,12 +179,12 @@
         <div class="flex justify-between text-sm"><span class="text-gray-600">Layanan</span><span class="font-medium">Rp {{ number_format($pesanan->biaya_layanan, 0, ',', '.') }}</span></div>
         <div class="flex justify-between text-sm"><span class="text-gray-600">Biaya Panggil</span><span class="font-medium">Rp {{ number_format($pesanan->biaya_panggil, 0, ',', '.') }}</span></div>
         <div class="flex justify-between text-sm pt-2 border-t border-gray-100 font-semibold"><span>Total</span><span class="text-orange-600">Rp {{ number_format($pesanan->total_biaya, 0, ',', '.') }}</span></div>
-        <div class="flex justify-between text-xs pt-1"><span class="text-gray-400">Pembayaran</span><span class="font-medium {{ $pesanan->pembayaran === 'tunai' ? 'text-emerald-600' : 'text-blue-600' }}">{{ $pesanan->pembayaran === 'tunai' ? '💵 COD' : '💳 Online' }}</span></div>
+        <div class="flex justify-between text-xs pt-1"><span class="text-gray-400">Pembayaran</span><span class="font-medium inline-flex items-center gap-1 {{ $pesanan->pembayaran === 'tunai' ? 'text-emerald-600' : 'text-blue-600' }}">@if($pesanan->pembayaran === 'tunai')<i class="ti ti-cash"></i> COD @else<i class="ti ti-credit-card"></i> Online @endif</span></div>
     </div>
 </div>
 
 @if($pesanan->status === 'selesai' && !$pesanan->rating)
-    <a href="/pesanan/{{ $pesanan->id }}/rating" class="block w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3.5 rounded-xl text-center transition shadow-sm">⭐ Beri Rating</a>
+    <a href="/pesanan/{{ $pesanan->id }}/rating" class="flex items-center justify-center gap-2 w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3.5 rounded-xl transition shadow-sm"><i class="ti ti-star"></i> Beri Rating</a>
 @endif
 
 @if(!in_array($pesanan->status, ['selesai', 'dibatalkan']))

@@ -1,112 +1,105 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="h-full">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Mitra BANGBAN - @yield('title', 'Dashboard')</title>
+    @include('partials.theme-init')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
     @stack('head')
 </head>
-<body class="bg-[#f8f9fa] min-h-screen font-sans antialiased">
-<div class="flex min-h-screen">
-    <!-- Sidebar -->
-    <aside id="mitra-sidebar" class="fixed inset-y-0 left-0 z-40 w-[220px] bg-white border-r border-gray-200/60 transform -translate-x-full md:translate-x-0 md:static transition-transform duration-200 flex flex-col">
-        <!-- Brand -->
-        <div class="flex items-center gap-2.5 px-5 pt-5 pb-5">
-            <img src="/logo.jpg" alt="Bangban" class="w-9 h-9 rounded-[10px] object-cover">
-            <div>
-                <p class="text-[15px] font-medium text-gray-900">Bangban</p>
-                <p class="text-[11px] font-medium text-[#1d9e75]">Portal Mitra</p>
+<body class="bangban-app min-h-screen font-sans antialiased text-slate-800 dark:text-slate-100">
+@include('partials.mesh-background')
+<div class="layout-shell">
+    <div id="sidebar-overlay" class="hidden md:hidden" aria-hidden="true"></div>
+
+    <aside id="app-sidebar" class="app-sidebar md:m-3">
+        <div class="flex items-center gap-2.5 px-5 pt-5 pb-4">
+            <img src="/logo.jpg" alt="Bangban" class="w-9 h-9 rounded-[10px] object-cover shrink-0">
+            <div class="flex-1 min-w-0">
+                <p class="text-[15px] font-semibold text-slate-900 dark:text-white">Bangban</p>
+                <p class="text-[11px] font-medium text-cyan-600 dark:text-cyan-400">Portal Mitra</p>
             </div>
+            <button type="button" data-sidebar-close class="md:hidden p-1.5 rounded-lg hover:bg-white/50 dark:hover:bg-white/10 shrink-0" aria-label="Tutup menu">
+                <i class="ti ti-x text-slate-600 dark:text-slate-300 text-lg"></i>
+            </button>
         </div>
 
-        <!-- Menu Utama -->
-        <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider px-5 mb-2">Menu utama</p>
-        <nav class="px-2 space-y-0.5">
-            <a href="/mitra" class="flex items-center gap-2.5 px-3 py-2 text-[13px] rounded-lg border-l-2 transition {{ request()->is('mitra') ? 'bg-[#e1f5ee] text-[#0f6e56] font-medium border-[#1d9e75]' : 'text-gray-600 border-transparent hover:bg-gray-50 hover:text-gray-900' }}">
+        <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider px-5 mb-2">Menu utama</p>
+        <nav class="px-2 space-y-0.5 flex-1 overflow-y-auto">
+            <a href="/mitra" class="flex items-center gap-2.5 px-3 py-2.5 text-[13px] rounded-xl border-l-2 transition {{ request()->is('mitra') ? 'nav-item-active' : 'nav-item' }}">
                 <i class="ti ti-layout-dashboard text-base"></i> Dashboard
             </a>
-            <a href="/mitra/pesanan" class="flex items-center gap-2.5 px-3 py-2 text-[13px] rounded-lg border-l-2 transition {{ request()->is('mitra/pesanan*') ? 'bg-[#e1f5ee] text-[#0f6e56] font-medium border-[#1d9e75]' : 'text-gray-600 border-transparent hover:bg-gray-50 hover:text-gray-900' }}">
+            <a href="/mitra/pesanan" class="flex items-center gap-2.5 px-3 py-2.5 text-[13px] rounded-xl border-l-2 transition {{ request()->is('mitra/pesanan*') ? 'nav-item-active' : 'nav-item' }}">
                 <i class="ti ti-package text-base"></i> Pesanan
             </a>
-            <a href="/mitra/saldo" class="flex items-center gap-2.5 px-3 py-2 text-[13px] rounded-lg border-l-2 transition {{ request()->is('mitra/saldo*') ? 'bg-[#e1f5ee] text-[#0f6e56] font-medium border-[#1d9e75]' : 'text-gray-600 border-transparent hover:bg-gray-50 hover:text-gray-900' }}">
+            <a href="/mitra/saldo" class="flex items-center gap-2.5 px-3 py-2.5 text-[13px] rounded-xl border-l-2 transition {{ request()->is('mitra/saldo*') ? 'nav-item-active' : 'nav-item' }}">
                 <i class="ti ti-wallet text-base"></i> Saldo
             </a>
-            <a href="/mitra/riwayat" class="flex items-center gap-2.5 px-3 py-2 text-[13px] rounded-lg border-l-2 transition {{ request()->is('mitra/riwayat*') ? 'bg-[#e1f5ee] text-[#0f6e56] font-medium border-[#1d9e75]' : 'text-gray-600 border-transparent hover:bg-gray-50 hover:text-gray-900' }}">
+            <a href="/mitra/riwayat" class="flex items-center gap-2.5 px-3 py-2.5 text-[13px] rounded-xl border-l-2 transition {{ request()->is('mitra/riwayat*') ? 'nav-item-active' : 'nav-item' }}">
                 <i class="ti ti-receipt text-base"></i> Riwayat
             </a>
         </nav>
 
-        <!-- Akun -->
-        <p class="text-[11px] font-medium text-gray-400 uppercase tracking-wider px-5 mt-5 mb-2">Akun</p>
-        <nav class="px-2 space-y-0.5">
-            <a href="/mitra/langganan" class="flex items-center gap-2.5 px-3 py-2 text-[13px] rounded-lg border-l-2 transition {{ request()->is('mitra/langganan*') ? 'bg-[#e1f5ee] text-[#0f6e56] font-medium border-[#1d9e75]' : 'text-gray-600 border-transparent hover:bg-gray-50 hover:text-gray-900' }}">
+        <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider px-5 mt-4 mb-2">Akun</p>
+        <nav class="px-2 pb-2 space-y-0.5">
+            <a href="/mitra/langganan" class="flex items-center gap-2.5 px-3 py-2.5 text-[13px] rounded-xl border-l-2 transition {{ request()->is('mitra/langganan*') ? 'nav-item-active' : 'nav-item' }}">
                 <i class="ti ti-diamond text-base"></i> Langganan
             </a>
-            <a href="/mitra/profil" class="flex items-center gap-2.5 px-3 py-2 text-[13px] rounded-lg border-l-2 transition {{ request()->is('mitra/profil*') ? 'bg-[#e1f5ee] text-[#0f6e56] font-medium border-[#1d9e75]' : 'text-gray-600 border-transparent hover:bg-gray-50 hover:text-gray-900' }}">
+            <a href="/mitra/profil" class="flex items-center gap-2.5 px-3 py-2.5 text-[13px] rounded-xl border-l-2 transition {{ request()->is('mitra/profil*') ? 'nav-item-active' : 'nav-item' }}">
                 <i class="ti ti-user-circle text-base"></i> Profil
             </a>
-            <a href="/mitra/chat" class="flex items-center gap-2.5 px-3 py-2 text-[13px] rounded-lg border-l-2 transition {{ request()->is('mitra/chat*') || request()->is('mitra/pesanan/*/chat') ? 'bg-[#e1f5ee] text-[#0f6e56] font-medium border-[#1d9e75]' : 'text-gray-600 border-transparent hover:bg-gray-50 hover:text-gray-900' }}">
+            <a href="/mitra/chat" class="flex items-center gap-2.5 px-3 py-2.5 text-[13px] rounded-xl border-l-2 transition {{ request()->is('mitra/chat*') || request()->is('mitra/pesanan/*/chat') ? 'nav-item-active' : 'nav-item' }}">
                 <i class="ti ti-message-circle text-base"></i> Chat
                 <span id="sidebar-chat-badge" class="hidden ml-auto w-5 h-5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center"></span>
             </a>
         </nav>
 
-        <!-- Footer User -->
-        <div class="mt-auto px-5 py-4 border-t border-gray-100">
+        <div class="px-5 py-4 border-t border-white/30 dark:border-white/10">
             <div class="flex items-center gap-2.5">
                 @if(auth()->user()->foto_profil)
-                    <img src="{{ asset('storage/' . auth()->user()->foto_profil) }}" class="w-8 h-8 rounded-full object-cover">
+                    <img src="{{ asset('storage/' . auth()->user()->foto_profil) }}" class="w-8 h-8 rounded-full object-cover ring-2 ring-cyan-500/20">
                 @else
-                    <div class="w-8 h-8 rounded-full bg-[#e1f5ee] flex items-center justify-center text-[12px] font-medium text-[#0f6e56]">{{ strtoupper(substr(auth()->user()->name, 0, 2)) }}</div>
+                    <div class="w-8 h-8 rounded-full bg-cyan-500/15 flex items-center justify-center text-[12px] font-medium text-cyan-700 dark:text-cyan-300">{{ strtoupper(substr(auth()->user()->name, 0, 2)) }}</div>
                 @endif
                 <div class="flex-1 min-w-0">
-                    <p class="text-[13px] font-medium text-gray-900 truncate">{{ auth()->user()->name }}</p>
-                    <p class="text-[11px] text-gray-400">Mitra aktif</p>
+                    <p class="text-[13px] font-medium text-slate-900 dark:text-white truncate">{{ auth()->user()->name }}</p>
+                    <p class="text-[11px] text-slate-400">Mitra aktif</p>
                 </div>
             </div>
         </div>
     </aside>
 
-    <!-- Main -->
-    <div class="flex-1 flex flex-col min-h-screen overflow-hidden">
-        <!-- Topbar -->
-        <header class="flex items-center justify-between px-6 h-[52px] bg-white border-b border-gray-200/60 sticky top-0 z-30">
-            <div class="flex items-center gap-4">
-                <button onclick="document.getElementById('mitra-sidebar').classList.toggle('-translate-x-full')" class="md:hidden p-1.5 rounded-lg hover:bg-gray-100">
-                    <i class="ti ti-menu-2 text-gray-600 text-lg"></i>
+    <div class="layout-main">
+        <header class="layout-topbar">
+            <div class="flex items-center gap-3 min-w-0">
+                <button type="button" onclick="toggleAppSidebar()" class="md:hidden p-1.5 rounded-xl hover:bg-white/50 dark:hover:bg-white/10 shrink-0" aria-label="Buka menu">
+                    <i class="ti ti-menu-2 text-slate-600 dark:text-slate-300 text-lg"></i>
                 </button>
-                <p class="text-sm text-gray-500">{{ now()->locale('id')->isoFormat('dddd') }}, <span class="text-gray-900 font-medium">{{ now()->format('d M Y') }}</span></p>
+                <p class="text-sm text-slate-500 truncate">@yield('title', 'Dashboard')</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 shrink-0">
                 @if(isset($mitra) && $mitra && $mitra->status === 'aktif')
-                <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#e1f5ee] text-[12px] font-medium text-[#0f6e56]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#1d9e75] {{ ($mitra->is_open ?? false) ? 'animate-pulse' : '' }}"></span>
+                <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/10 text-[12px] font-medium text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-500 {{ ($mitra->is_open ?? false) ? 'animate-pulse' : '' }}"></span>
                     {{ ($mitra->is_open ?? false) ? 'Toko buka' : 'Toko tutup' }}
                 </div>
                 @endif
-                <a href="/mitra/chat" class="relative w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition" id="mitra-chat-link">
-                    <i class="ti ti-message-circle text-gray-500 text-base"></i>
-                    <span id="mitra-chat-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center"></span>
-                </a>
-                <button class="w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition">
-                    <i class="ti ti-bell text-gray-500 text-base"></i>
-                </button>
+                <x-theme-toggle />
                 <form method="POST" action="/logout">
                     @csrf
-                    <button type="submit" class="w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition">
-                        <i class="ti ti-logout text-gray-500 text-base"></i>
+                    <button type="submit" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center hover:scale-105 transition" title="Keluar">
+                        <i class="ti ti-logout text-slate-500 dark:text-slate-300 text-base"></i>
                     </button>
                 </form>
             </div>
         </header>
 
-        <!-- Content -->
-        <main class="flex-1 p-6 overflow-y-auto">
+        <main class="flex-1 px-4 md:px-2 pb-6 overflow-y-auto overflow-x-hidden">
             @if(session('success'))
-                <div class="bg-[#e1f5ee] border border-[#1d9e75]/20 text-[#0f6e56] text-sm rounded-lg px-4 py-3 mb-5 flex items-center gap-2">
+                <div class="flash-success mb-5">
                     <i class="ti ti-check text-base"></i>
                     {{ session('success') }}
                 </div>
@@ -116,15 +109,13 @@
     </div>
 </div>
 
-<div id="sidebar-overlay" class="fixed inset-0 bg-black/40 z-30 hidden md:hidden" onclick="document.getElementById('mitra-sidebar').classList.add('-translate-x-full');this.classList.add('hidden')"></div>
-
 <!-- Incoming Order Popup -->
 <div id="order-popup" class="fixed inset-0 z-[100] hidden">
     <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
     <div class="absolute inset-0 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden animate-[slideUp_0.3s_ease-out]">
+        <div class="glass-card shadow-2xl w-full max-w-sm overflow-hidden animate-[slideUp_0.3s_ease-out] !bg-white/90 dark:!bg-slate-900/95">
             <!-- Header -->
-            <div class="bg-[#1a5c3a] px-5 py-4 text-white text-center relative overflow-hidden">
+            <div class="bg-gradient-to-br from-cyan-600 to-cyan-800 px-5 py-4 text-white text-center relative overflow-hidden">
                 <div class="absolute inset-0 opacity-10">
                     <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full border-2 border-white/30"></div>
                     <div class="absolute -left-4 -bottom-4 w-20 h-20 rounded-full border-2 border-white/20"></div>
@@ -140,8 +131,8 @@
             <!-- Body -->
             <div class="p-5">
                 <div class="flex items-center gap-3 mb-4">
-                    <div class="w-11 h-11 bg-[#e1f5ee] rounded-xl flex items-center justify-center">
-                        <i class="ti ti-user text-[#0f6e56] text-xl"></i>
+                    <div class="w-11 h-11 bg-cyan-500/15 rounded-xl flex items-center justify-center">
+                        <i class="ti ti-user text-cyan-600 dark:text-cyan-400 text-xl"></i>
                     </div>
                     <div>
                         <p id="popup-user" class="text-sm font-medium text-gray-900">-</p>
@@ -155,7 +146,7 @@
                     </div>
                     <div class="flex items-center justify-between">
                         <span class="text-xs text-gray-500">Biaya</span>
-                        <span id="popup-biaya" class="text-sm font-semibold text-[#0f6e56]">-</span>
+                        <span id="popup-biaya" class="text-sm font-semibold text-cyan-600 dark:text-cyan-400">-</span>
                     </div>
                     <div class="flex items-center justify-between">
                         <span class="text-xs text-gray-500">Pembayaran</span>
@@ -172,8 +163,8 @@
                 </div>
                 <!-- Countdown -->
                 <div class="flex items-center justify-center gap-2 mb-4">
-                    <div class="w-8 h-8 rounded-full border-2 border-[#1d9e75] flex items-center justify-center">
-                        <span id="popup-countdown" class="text-sm font-bold text-[#0f6e56]">30</span>
+                    <div class="w-8 h-8 rounded-full border-2 border-cyan-500 flex items-center justify-center">
+                        <span id="popup-countdown" class="text-sm font-bold text-cyan-600 dark:text-cyan-400">30</span>
                     </div>
                     <span class="text-xs text-gray-500">detik untuk merespon</span>
                 </div>
@@ -184,7 +175,7 @@
                     </button>
                     <form id="popup-accept-form" method="POST" action="" class="flex-1">
                         @csrf
-                        <button type="submit" class="w-full py-3 rounded-xl bg-[#1a5c3a] text-white text-sm font-semibold hover:bg-[#155230] transition flex items-center justify-center gap-2">
+                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-cyan-700 text-white text-sm font-semibold hover:from-cyan-500 hover:to-cyan-600 transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25">
                             <i class="ti ti-check"></i> Terima
                         </button>
                     </form>
@@ -200,20 +191,15 @@
 </style>
 
 <script>
-const sb=document.getElementById('mitra-sidebar'),ov=document.getElementById('sidebar-overlay');
-new MutationObserver(()=>{if(!sb.classList.contains('-translate-x-full')&&window.innerWidth<768)ov.classList.remove('hidden');else ov.classList.add('hidden')}).observe(sb,{attributes:true,attributeFilter:['class']});
-
-// Chat unread
 function checkMitraChatUnread(){
     fetch('/mitra/chat/unread').then(r=>r.json()).then(d=>{
-        const b1=document.getElementById('mitra-chat-badge');
-        const b2=document.getElementById('sidebar-chat-badge');
+        const badge=document.getElementById('sidebar-chat-badge');
+        if(!badge)return;
         if(d.count>0){
-            if(b1){b1.textContent=d.count;b1.classList.remove('hidden');}
-            if(b2){b2.textContent=d.count;b2.classList.remove('hidden');}
+            badge.textContent=d.count>9?'9+':d.count;
+            badge.classList.remove('hidden');
         } else {
-            if(b1)b1.classList.add('hidden');
-            if(b2)b2.classList.add('hidden');
+            badge.classList.add('hidden');
         }
     }).catch(()=>{});
 }

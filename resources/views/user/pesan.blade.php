@@ -45,12 +45,12 @@
                 @if($mitra->foto_usaha)
                     <img src="{{ asset('storage/' . $mitra->foto_usaha) }}" class="w-10 h-10 rounded-full object-cover">
                 @else
-                    <div class="w-10 h-10 bg-orange-200 rounded-full flex items-center justify-center text-lg">👨‍🔧</div>
+                    <div class="w-10 h-10 bg-orange-200 rounded-full flex items-center justify-center"><i class="ti ti-user-cog text-orange-700 text-lg"></i></div>
                 @endif
                 <div class="flex-1">
                     <p class="text-sm font-medium text-gray-800">{{ $mitra->user->name }}</p>
                     <p class="text-xs text-gray-500">
-                        ⭐ {{ number_format($mitra->rating, 1) }} • {{ $mitra->total_layanan }} layanan
+                        <i class="ti ti-star-filled text-amber-500 text-xs"></i> {{ number_format($mitra->rating, 1) }} • {{ $mitra->total_layanan }} layanan
                         • <span class="text-orange-600 font-medium">{{ number_format($mitra->jarak_km, 1) }} km</span>
                     </p>
                 </div>
@@ -87,7 +87,7 @@
         <div class="space-y-2">
             <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-lg cursor-pointer has-[:checked]:border-orange-400 has-[:checked]:bg-orange-50 transition">
                 <input type="radio" name="pembayaran" value="tunai" checked class="text-orange-500 focus:ring-orange-300">
-                <span class="text-lg">💵</span>
+                <x-icon-box icon="cash" color="emerald" size="xs" rounded="lg" />
                 <div class="flex-1">
                     <p class="text-sm font-medium text-gray-800">COD (Bayar di Tempat)</p>
                     <p class="text-xs text-gray-500">Bayar tunai ke teknisi setelah selesai</p>
@@ -95,7 +95,7 @@
             </label>
             <label class="flex items-center gap-3 p-3 border border-gray-200 rounded-lg cursor-pointer has-[:checked]:border-orange-400 has-[:checked]:bg-orange-50 transition">
                 <input type="radio" name="pembayaran" value="ewallet" class="text-orange-500 focus:ring-orange-300">
-                <span class="text-lg">💳</span>
+                <x-icon-box icon="credit-card" color="blue" size="xs" rounded="lg" />
                 <div class="flex-1">
                     <p class="text-sm font-medium text-gray-800">Online Payment (DOKU)</p>
                     <p class="text-xs text-gray-500">QRIS, ShopeePay, DANA, OVO, Transfer Bank</p>

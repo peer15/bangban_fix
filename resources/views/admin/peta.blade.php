@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="flex items-center justify-between mb-6">
-    <h2 class="text-xl font-semibold text-gray-800">🗺️ Peta Mitra</h2>
+    <h2 class="text-xl font-semibold text-gray-800 flex items-center gap-2"><x-icon-box icon="map-2" color="violet" size="sm" rounded="lg" /> Peta Mitra</h2>
     <div class="flex items-center gap-3 text-sm">
         <span class="flex items-center gap-1"><span class="w-3 h-3 bg-green-500 rounded-full inline-block"></span> Aktif ({{ $mitras->where('status', 'aktif')->count() }})</span>
         <span class="flex items-center gap-1"><span class="w-3 h-3 bg-yellow-500 rounded-full inline-block"></span> Pending ({{ $mitras->where('status', 'pending')->count() }})</span>
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const icon = L.divIcon({
             className: 'custom-marker',
-            html: `<div style="background:${color}; width:28px; height:28px; border-radius:50%; border:3px solid white; box-shadow:0 2px 6px rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center; font-size:12px;">🔧</div>`,
+            html: `<div style="background:${color}; width:28px; height:28px; border-radius:50%; border:3px solid white; box-shadow:0 2px 6px rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center; color:white; font-size:14px;"><i class="ti ti-tool"></i></div>`,
             iconSize: [28, 28],
             iconAnchor: [14, 14],
         });
@@ -79,13 +79,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 <p style="font-weight:700; font-size:14px; margin:0 0 2px">${mitra.name}</p>
                 ${mitra.nama_usaha ? `<p style="font-size:12px; color:#555; margin:0 0 6px">${mitra.nama_usaha}</p>` : ''}
                 <div style="font-size:11px; color:#666; line-height:1.6;">
-                    <p style="margin:0">📍 ${mitra.alamat}</p>
-                    <p style="margin:0">📧 ${mitra.email}</p>
-                    <p style="margin:0">📱 ${mitra.phone || '-'}</p>
-                    <p style="margin:0">🔧 ${layananLabels || '-'}</p>
-                    <p style="margin:0">🕐 ${mitra.jam_buka || '-'} - ${mitra.jam_tutup || '-'}</p>
-                    <p style="margin:0">⭐ ${parseFloat(mitra.rating).toFixed(1)} • ${mitra.total_layanan} layanan</p>
-                    <p style="margin:0">📅 Langganan s/d: ${mitra.subscription_sampai || '-'}</p>
+                    <p style="margin:0; display:flex; align-items:center; gap:4px;"><i class="ti ti-map-pin" style="color:#ef4444"></i> ${mitra.alamat}</p>
+                    <p style="margin:0; display:flex; align-items:center; gap:4px;"><i class="ti ti-mail" style="color:#3b82f6"></i> ${mitra.email}</p>
+                    <p style="margin:0; display:flex; align-items:center; gap:4px;"><i class="ti ti-phone" style="color:#10b981"></i> ${mitra.phone || '-'}</p>
+                    <p style="margin:0; display:flex; align-items:center; gap:4px;"><i class="ti ti-tool" style="color:#f97316"></i> ${layananLabels || '-'}</p>
+                    <p style="margin:0; display:flex; align-items:center; gap:4px;"><i class="ti ti-clock" style="color:#f59e0b"></i> ${mitra.jam_buka || '-'} - ${mitra.jam_tutup || '-'}</p>
+                    <p style="margin:0; display:flex; align-items:center; gap:4px;"><i class="ti ti-star-filled" style="color:#eab308"></i> ${parseFloat(mitra.rating).toFixed(1)} • ${mitra.total_layanan} layanan</p>
+                    <p style="margin:0; display:flex; align-items:center; gap:4px;"><i class="ti ti-calendar" style="color:#06b6d4"></i> Langganan s/d: ${mitra.subscription_sampai || '-'}</p>
                 </div>
                 <p style="font-size:10px; margin-top:6px; padding:2px 8px; border-radius:4px; display:inline-block; background:${color}20; color:${color}; font-weight:600">${mitra.status.toUpperCase()}</p>
             </div>

@@ -24,33 +24,33 @@
             </div>
 
             <div class="flex items-center gap-2 mb-3 p-2.5 rounded-lg {{ $pesanan->pembayaran === 'tunai' ? 'bg-green-50' : 'bg-blue-50' }}">
-                <span class="text-sm">{{ $pesanan->pembayaran === 'tunai' ? '💵' : '💳' }}</span>
+                <i class="ti ti-{{ $pesanan->pembayaran === 'tunai' ? 'cash' : 'credit-card' }} text-lg {{ $pesanan->pembayaran === 'tunai' ? 'text-emerald-600' : 'text-blue-600' }}"></i>
                 <span class="text-xs font-medium {{ $pesanan->pembayaran === 'tunai' ? 'text-green-700' : 'text-blue-700' }}">
                     {{ $pesanan->pembayaran === 'tunai' ? 'COD — Tagih tunai ke pelanggan' : 'Online Payment — Sudah dibayar' }}
                 </span>
             </div>
 
             @if($pesanan->catatan_lokasi)
-                <p class="text-xs text-gray-500 mb-2">📝 {{ $pesanan->catatan_lokasi }}</p>
+                <p class="text-xs text-gray-500 mb-2 flex items-center gap-1"><i class="ti ti-notes text-violet-500"></i> {{ $pesanan->catatan_lokasi }}</p>
             @endif
             @if($pesanan->jarak_km)
-                <p class="text-xs text-gray-500 mb-3">📏 Jarak: {{ number_format($pesanan->jarak_km, 1) }} km</p>
+                <p class="text-xs text-gray-500 mb-3 flex items-center gap-1"><i class="ti ti-ruler text-blue-500"></i> Jarak: {{ number_format($pesanan->jarak_km, 1) }} km</p>
             @endif
 
             <div id="map-pesanan-{{ $pesanan->id }}" class="w-full h-40 rounded-xl border border-gray-200 mb-3"></div>
             <div class="flex gap-2 mb-4">
-                <a href="https://www.google.com/maps?q={{ $pesanan->latitude }},{{ $pesanan->longitude }}" target="_blank" class="flex-1 text-center text-xs text-blue-600 font-medium bg-blue-50 py-2.5 rounded-lg hover:bg-blue-100 transition">📍 Lihat Lokasi</a>
-                <a href="https://www.google.com/maps/dir/{{ $mitra->latitude ?? '' }},{{ $mitra->longitude ?? '' }}/{{ $pesanan->latitude }},{{ $pesanan->longitude }}" target="_blank" class="flex-1 text-center text-xs text-green-600 font-medium bg-green-50 py-2.5 rounded-lg hover:bg-green-100 transition">🧭 Navigasi</a>
+                <a href="https://www.google.com/maps?q={{ $pesanan->latitude }},{{ $pesanan->longitude }}" target="_blank" class="flex-1 flex items-center justify-center gap-1 text-xs text-blue-600 font-medium bg-blue-50 py-2.5 rounded-lg hover:bg-blue-100 transition"><i class="ti ti-map-pin"></i> Lihat Lokasi</a>
+                <a href="https://www.google.com/maps/dir/{{ $mitra->latitude ?? '' }},{{ $mitra->longitude ?? '' }}/{{ $pesanan->latitude }},{{ $pesanan->longitude }}" target="_blank" class="flex-1 flex items-center justify-center gap-1 text-xs text-green-600 font-medium bg-green-50 py-2.5 rounded-lg hover:bg-green-100 transition"><i class="ti ti-route"></i> Navigasi</a>
             </div>
 
             <form method="POST" action="/mitra/pesanan/{{ $pesanan->id }}/terima">
                 @csrf
-                <button class="w-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold py-3 rounded-xl transition shadow-sm">✓ Terima & Berangkat</button>
+                <button class="w-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold py-3 rounded-xl transition shadow-sm flex items-center justify-center gap-2"><i class="ti ti-check"></i> Terima & Berangkat</button>
             </form>
         </div>
     @empty
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-12 text-center">
-            <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">📋</div>
+            <x-icon-box icon="clipboard-list" color="slate" size="lg" rounded="full" class="mx-auto mb-4" />
             <p class="text-gray-500 text-sm">Belum ada pesanan baru</p>
             <p class="text-gray-400 text-xs mt-1">Pesanan baru akan muncul di sini</p>
         </div>
