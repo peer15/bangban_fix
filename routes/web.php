@@ -16,9 +16,9 @@ Route::get('/design-system', function () {
 // Auth
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
 });
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
@@ -26,12 +26,22 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 Route::get('/daftar-mitra', [MitraController::class, 'showDaftar']);
 Route::post('/daftar-mitra', [MitraController::class, 'daftar']);
 
+// Root Redirector based on role
+Route::get('/', function () {
+    return match (auth()->user()->role) {
+        'admin' => redirect('/admin'),
+        'mitra' => redirect('/mitra'),
+        default => redirect('/home'),
+    };
+})->middleware('auth');
+
 // User Dashboard
 Route::middleware(['auth', 'role:user'])->group(function () {
-    Route::get('/', [UserController::class, 'home']);
+    Route::get('/home', [UserController::class, 'home']);
     Route::get('/pesan', [UserController::class, 'pesan']);
     Route::post('/pesan', [UserController::class, 'konfirmasiPesanan']);
     Route::get('/pesanan/{pesanan}/tracking', [UserController::class, 'tracking']);
+    Route::post('/pesanan/{pesanan}/cek-bayar', [UserController::class, 'cekBayar']);
     Route::post('/pesanan/{pesanan}/cancel', [UserController::class, 'cancelPesanan']);
     Route::get('/riwayat', [UserController::class, 'riwayat']);
     Route::get('/pesanan/{pesanan}/rating', [UserController::class, 'showRating']);
@@ -79,6 +89,7 @@ Route::middleware(['auth', 'role:mitra'])->prefix('mitra')->group(function () {
 
 // DOKU Callback & Notification (tanpa auth)
 Route::get('/pembayaran/callback', [PembayaranController::class, 'callback']);
+Route::get('/pesanan/callback', [UserController::class, 'pesananCallback']);
 Route::post('/pembayaran/notify', [PembayaranController::class, 'notify']);
 
 // Admin Dashboard
@@ -88,10 +99,14 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::get('/mitra/pending', [AdminController::class, 'mitraPending']);
     Route::post('/mitra/{mitra}/verifikasi', [AdminController::class, 'mitraVerifikasi']);
     Route::post('/mitra/{mitra}/nonaktif', [AdminController::class, 'mitraNonaktif']);
+    Route::post('/mitra/{mitra}/aktifkan', [AdminController::class, 'mitraAktifkan']);
     Route::get('/pesanan', [AdminController::class, 'pesananList']);
     Route::get('/user', [AdminController::class, 'userList']);
+    Route::get('/user/{user}', [AdminController::class, 'userDetail']);
     Route::get('/pembayaran', [AdminController::class, 'pembayaranList']);
     Route::get('/pencairan', [AdminController::class, 'pencairanList']);
     Route::post('/pencairan/{pencairan}/selesai', [AdminController::class, 'pencairanSelesai']);
     Route::get('/peta', [AdminController::class, 'petaMitra']);
+    Route::get('/tarif', [AdminController::class, 'tarifIndex']);
+    Route::post('/tarif', [AdminController::class, 'tarifUpdate']);
 });

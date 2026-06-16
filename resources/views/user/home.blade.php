@@ -3,13 +3,20 @@
 
 @section('content')
 <div class="mb-5">
-    <h1 class="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-        Halo, {{ explode(' ', auth()->user()->name)[0] }}
-        <i class="ti ti-wave text-cyan-500 text-lg"></i>
-    </h1>
-    <div class="flex items-center gap-2 mt-1">
+    <div class="flex items-center justify-between">
+        <div>
+            <p class="text-[11px] font-semibold text-cyan-600 dark:text-cyan-400 tracking-widest uppercase">BANGBAN</p>
+            <h1 class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">Tambal Ban Panggilan</h1>
+        </div>
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-full bg-cyan-600 flex items-center justify-center">
+                <i class="ti ti-tool text-white text-base"></i>
+            </div>
+        </div>
+    </div>
+    <div class="flex items-center gap-2 mt-2">
         <i class="ti ti-map-pin text-emerald-600 text-base"></i>
-        <p id="location-text" class="text-sm text-gray-500 dark:text-slate-400">Mendeteksi lokasi...</p>
+        <p id="location-text" class="text-sm text-slate-500 dark:text-slate-400">Mendeteksi lokasi...</p>
     </div>
 </div>
 

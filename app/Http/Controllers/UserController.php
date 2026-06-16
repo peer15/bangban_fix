@@ -103,18 +103,104 @@ class UserController extends Controller
                 'customer_name' => $user->name,
                 'customer_email' => $user->email,
                 'customer_phone' => $user->phone,
+                'callback_url' => config('app.url') . '/pesanan/callback',
             ]);
 
             if ($result['success'] && $result['payment_url']) {
                 $pesanan->update([
-                    'catatan_lokasi' => ($pesanan->catatan_lokasi ? $pesanan->catatan_lokasi . ' | ' : '') . 'INV:' . $result['invoice_number'],
+                    'invoice_number' => $result['invoice_number'],
                 ]);
 
                 return redirect($result['payment_url']);
             }
+
+            // DOKU gagal — batalkan pesanan dan balik ke form
+            $pesanan->update(['status' => 'dibatalkan']);
+            return back()->with('error', 'Gagal membuat pembayaran. Silakan coba lagi atau pilih COD.');
         }
 
+        // COD — langsung ke tracking
         return redirect("/pesanan/{$pesanan->id}/tracking");
+    }
+
+    public function cekBayar(Pesanan $pesanan): RedirectResponse
+    {
+        abort_if($pesanan->user_id !== auth()->id(), 403);
+
+        if ($pesanan->status !== 'menunggu_bayar' || !$pesanan->invoice_number) {
+            return redirect("/pesanan/{$pesanan->id}/tracking");
+        }
+
+        $doku = app(DokuService::class);
+        $result = $doku->checkStatus($pesanan->invoice_number);
+
+        if ($result['success']) {
+            $transactionStatus = strtoupper($result['data']['transaction']['status'] ?? '');
+
+            if ($transactionStatus === 'SUCCESS') {
+                $pesanan->update([
+                    'status' => 'mencari_mitra',
+                    'sudah_bayar' => true,
+                ]);
+                return redirect("/pesanan/{$pesanan->id}/tracking")
+                    ->with('success', 'Pembayaran berhasil! Sedang mencari mitra...');
+            } elseif (in_array($transactionStatus, ['FAILED', 'EXPIRED', 'VOIDED'])) {
+                $pesanan->update(['status' => 'dibatalkan']);
+                return redirect('/pesan')->with('error', 'Pembayaran gagal. Silakan pesan ulang.');
+            }
+        }
+
+        return redirect("/pesanan/{$pesanan->id}/tracking")
+            ->with('info', 'Pembayaran belum terkonfirmasi. Coba lagi dalam beberapa saat.');
+    }
+
+    public function pesananCallback(Request $request): RedirectResponse
+    {
+        $invoiceNumber = $request->query('invoice_number');
+
+        if ($invoiceNumber) {
+            $pesanan = Pesanan::where('invoice_number', $invoiceNumber)
+                ->where('status', 'menunggu_bayar')
+                ->first();
+
+            if ($pesanan) {
+                // Cek status ke DOKU
+                $doku = app(DokuService::class);
+                $result = $doku->checkStatus($invoiceNumber);
+
+                if ($result['success']) {
+                    $transactionStatus = strtoupper($result['data']['transaction']['status'] ?? '');
+
+                    if ($transactionStatus === 'SUCCESS') {
+                        $pesanan->update([
+                            'status' => 'mencari_mitra',
+                            'sudah_bayar' => true,
+                        ]);
+                    } elseif (in_array($transactionStatus, ['FAILED', 'EXPIRED', 'VOIDED'])) {
+                        $pesanan->update(['status' => 'dibatalkan']);
+                        return redirect('/pesan')->with('error', 'Pembayaran gagal atau kedaluwarsa. Silakan pesan ulang.');
+                    }
+                }
+
+                return redirect("/pesanan/{$pesanan->id}/tracking");
+            }
+        }
+
+        // Fallback — cari pesanan menunggu_bayar milik user ini
+        if (auth()->check()) {
+            $pesanan = Pesanan::where('user_id', auth()->id())
+                ->where('status', 'menunggu_bayar')
+                ->latest()
+                ->first();
+
+            if ($pesanan) {
+                return redirect("/pesanan/{$pesanan->id}/tracking");
+            }
+
+            return redirect('/home')->with('info', 'Status pembayaran sedang diproses.');
+        }
+
+        return redirect('/login');
     }
 
     public function tracking(Pesanan $pesanan): View
@@ -131,6 +217,10 @@ class UserController extends Controller
         abort_if(in_array($pesanan->status, ['selesai', 'dibatalkan']), 403);
 
         $pesanan->update(['status' => 'dibatalkan']);
+
+        if ($pesanan->mitra) {
+            $pesanan->mitra->update(['is_ready' => true]);
+        }
 
         return redirect('/riwayat')->with('success', 'Pesanan berhasil dibatalkan.');
     }
@@ -156,6 +246,7 @@ class UserController extends Controller
     public function simpanRating(RatingRequest $request, Pesanan $pesanan): RedirectResponse
     {
         abort_if($pesanan->user_id !== auth()->id(), 403);
+        abort_if($pesanan->rating()->exists(), 403, 'Anda sudah memberikan rating untuk pesanan ini');
 
         Rating::create([
             'pesanan_id' => $pesanan->id,

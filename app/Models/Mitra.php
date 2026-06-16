@@ -74,6 +74,8 @@ class Mitra extends Model
 
     public function isAktif(): bool
     {
-        return $this->status === 'aktif' && $this->subscription_sampai >= now();
+        return $this->status === 'aktif'
+            && $this->subscription_sampai !== null
+            && $this->subscription_sampai->isFuture();
     }
 }

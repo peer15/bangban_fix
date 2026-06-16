@@ -14,9 +14,20 @@ class Pesanan extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'mitra_id', 'layanan', 'latitude', 'longitude',
+        'user_id', 'mitra_id', 'layanan', 'jumlah_ban', 'latitude', 'longitude',
         'catatan_lokasi', 'biaya_layanan', 'biaya_panggil', 'total_biaya',
-        'jarak_km', 'status', 'pembayaran', 'sudah_bayar',
+        'jarak_km', 'status', 'pembayaran', 'sudah_bayar', 'invoice_number',
+    ];
+
+    protected $casts = [
+        'sudah_bayar' => 'boolean',
+        'latitude' => 'float',
+        'longitude' => 'float',
+        'biaya_layanan' => 'integer',
+        'biaya_panggil' => 'integer',
+        'total_biaya' => 'integer',
+        'jarak_km' => 'float',
+        'jumlah_ban' => 'integer',
     ];
 
     // ─── Relationships ───────────────────────────────────────
@@ -56,6 +67,11 @@ class Pesanan extends Model
     public function scopeMencariMitra(Builder $query): Builder
     {
         return $query->where('status', 'mencari_mitra')->whereNull('mitra_id');
+    }
+
+    public function scopeMenungguBayar(Builder $query): Builder
+    {
+        return $query->where('status', 'menunggu_bayar');
     }
 
     // ─── Accessors ───────────────────────────────────────────

@@ -2,7 +2,31 @@
 @section('title', 'Tracking Pesanan')
 
 @section('content')
-@if($pesanan->status === 'mencari_mitra')
+@if($pesanan->status === 'menunggu_bayar')
+<!-- WAITING PAYMENT STATE -->
+<div class="flex flex-col items-center justify-center py-8 text-center">
+    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+        <svg class="w-10 h-10 text-blue-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+    </div>
+    <h2 class="text-xl font-bold text-gray-900 mb-1">Menunggu Pembayaran</h2>
+    <p class="text-sm text-gray-500 mb-6">Selesaikan pembayaran kamu. Setelah lunas, pesanan akan langsung diproses.</p>
+
+    <div class="w-full bg-blue-50 border border-blue-100 rounded-2xl p-4 mb-4 text-left">
+        <div class="flex justify-between text-sm mb-1"><span class="text-gray-500">Layanan</span><span class="font-medium">{{ $pesanan->nama_layanan }}</span></div>
+        <div class="flex justify-between text-sm mb-1"><span class="text-gray-500">Total</span><span class="font-bold text-blue-600">Rp {{ number_format($pesanan->total_biaya, 0, ',', '.') }}</span></div>
+        <div class="flex justify-between text-sm"><span class="text-gray-500">Invoice</span><span class="text-xs text-gray-400 font-mono">{{ $pesanan->invoice_number ?? '-' }}</span></div>
+    </div>
+
+    <form method="POST" action="/pesanan/{{ $pesanan->id }}/cek-bayar" class="w-full mb-3">
+        @csrf
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition">
+            Sudah Bayar? Cek Status
+        </button>
+    </form>
+    <p class="text-xs text-gray-400">Klik tombol di atas setelah menyelesaikan pembayaran di DOKU</p>
+</div>
+
+@elseif($pesanan->status === 'mencari_mitra')
 <!-- SEARCHING STATE - Animated Matching -->
 <div id="searching-state">
     <div class="relative flex flex-col items-center justify-center py-8">

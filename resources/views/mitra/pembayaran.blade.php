@@ -28,8 +28,8 @@
     @elseif($pendingPayment)
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 text-center">
             <x-icon-box icon="clock-hour-4" color="amber" size="lg" rounded="full" class="mx-auto mb-4" />
-            <h2 class="text-xl font-bold text-gray-900">Menunggu Pembayaran</h2>
-            <p class="text-sm text-gray-500 mt-1">Pembayaran kamu sedang diproses</p>
+            <h2 class="text-xl font-bold text-gray-900">Pembayaran Belum Selesai</h2>
+            <p class="text-sm text-gray-500 mt-1">Kamu punya pembayaran yang belum diselesaikan</p>
             <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mt-4 text-left">
                 <div class="text-sm text-amber-700 space-y-1">
                     <p>Invoice: {{ $pendingPayment->invoice_number ?? '-' }}</p>
@@ -37,7 +37,11 @@
                     <p>Dibuat: {{ $pendingPayment->created_at->format('d M Y, H:i') }}</p>
                 </div>
             </div>
-            <p class="text-xs text-gray-400 mt-4">Status akan diperbarui otomatis setelah pembayaran</p>
+            <form method="POST" action="/mitra/pembayaran/proses" class="mt-6">
+                @csrf
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 rounded-xl transition">Lanjutkan Pembayaran Rp 250.000</button>
+            </form>
+            <p class="text-xs text-gray-400 mt-3">Kamu akan diarahkan ke halaman pembayaran DOKU</p>
         </div>
     @elseif($gagalPayment)
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 text-center">

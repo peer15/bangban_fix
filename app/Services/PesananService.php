@@ -5,37 +5,41 @@ namespace App\Services;
 use App\Models\Mitra;
 use App\Models\Pesanan;
 use App\Models\SaldoMitra;
+use App\Models\Setting;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class PesananService
 {
-    private const BIAYA_PER_KM = 5000;
-    private const BIAYA_MINIMUM = 5000;
-    private const BIAYA_DEFAULT = 10000;
-
     /**
-     * Harga layanan berdasarkan jenis.
+     * Harga layanan berdasarkan jenis (dari database settings).
+     * Untuk isi-angin, harga dihitung per ban.
      */
-    public function getBiayaLayanan(string $layanan): int
+    public function getBiayaLayanan(string $layanan, int $jumlahBan = 1): int
     {
         return match ($layanan) {
-            'tambal-ban' => 35000,
-            'isi-angin' => 5000,
-            'ganti-ban' => 80000,
-            default => 35000,
+            'tambal-ban' => (int) Setting::getValue('harga_tambal_ban', 35000),
+            'isi-angin'  => (int) Setting::getValue('harga_isi_angin', 5000) * $jumlahBan,
+            'ganti-ban'  => (int) Setting::getValue('harga_ganti_ban', 80000),
+            default      => (int) Setting::getValue('harga_tambal_ban', 35000),
         };
     }
 
     /**
-     * Hitung biaya panggil berdasarkan jarak.
+     * Hitung biaya panggil berdasarkan jarak (dari database settings).
      */
     public function getBiayaPanggil(?float $jarakKm): int
     {
+        $defaultBiaya = (int) Setting::getValue('biaya_default_panggil', 10000);
+
         if (!$jarakKm) {
-            return self::BIAYA_DEFAULT;
+            return $defaultBiaya;
         }
 
-        return max(self::BIAYA_MINIMUM, (int) ceil($jarakKm) * self::BIAYA_PER_KM);
+        $biayaPerKm  = (int) Setting::getValue('biaya_per_km', 5000);
+        $biayaMinimum = (int) Setting::getValue('biaya_minimum_panggil', 5000);
+
+        return max($biayaMinimum, (int) ceil($jarakKm) * $biayaPerKm);
     }
 
     /**
@@ -43,32 +47,62 @@ class PesananService
      */
     public function buatPesanan(array $data): Pesanan
     {
-        $biayaLayanan = $this->getBiayaLayanan($data['layanan']);
+        // Validasi koordinat
+        $latitude = (float) $data['latitude'];
+        $longitude = (float) $data['longitude'];
+
+        if ($latitude < -90 || $latitude > 90 || $longitude < -180 || $longitude > 180) {
+            Log::warning('Invalid coordinates for pesanan', [
+                'latitude' => $latitude,
+                'longitude' => $longitude,
+                'user_id' => $data['user_id'],
+            ]);
+        }
+
+        $jumlahBan = (int) ($data['jumlah_ban'] ?? 1);
+        $biayaLayanan = $this->getBiayaLayanan($data['layanan'], $jumlahBan);
 
         $mitraTerdekat = $this->getMitrasTerdekat(
-            $data['latitude'],
-            $data['longitude'],
+            $latitude,
+            $longitude,
             5,
             $data['layanan']
         )->first();
 
         $jarakKm = $mitraTerdekat?->jarak_km;
+
+        // Jika tidak ada mitra ditemukan, gunakan biaya panggil default
         $biayaPanggil = $this->getBiayaPanggil($jarakKm);
+
+        if (!$mitraTerdekat) {
+            Log::info('No mitra found nearby for pesanan', [
+                'latitude' => $latitude,
+                'longitude' => $longitude,
+                'layanan' => $data['layanan'],
+                'user_id' => $data['user_id'],
+                'biaya_panggil_default' => $biayaPanggil,
+            ]);
+        }
+
         $totalBiaya = $biayaLayanan + $biayaPanggil;
+
+        // Kalau e-wallet, status awal menunggu pembayaran
+        $status = $data['pembayaran'] === 'ewallet' ? 'menunggu_bayar' : 'mencari_mitra';
 
         return Pesanan::create([
             'user_id' => $data['user_id'],
             'mitra_id' => null,
             'layanan' => $data['layanan'],
-            'latitude' => $data['latitude'],
-            'longitude' => $data['longitude'],
+            'jumlah_ban' => $jumlahBan,
+            'latitude' => $latitude,
+            'longitude' => $longitude,
             'catatan_lokasi' => $data['catatan_lokasi'] ?? null,
             'biaya_layanan' => $biayaLayanan,
             'biaya_panggil' => $biayaPanggil,
             'total_biaya' => $totalBiaya,
             'jarak_km' => $jarakKm,
             'pembayaran' => $data['pembayaran'],
-            'status' => 'mencari_mitra',
+            'status' => $status,
         ]);
     }
 
@@ -83,6 +117,9 @@ class PesananService
         ]);
 
         $mitra->increment('total_layanan');
+
+        // Set is_ready back to true after completing order
+        $mitra->update(['is_ready' => true]);
 
         if ($pesanan->pembayaran === 'ewallet') {
             SaldoMitra::create([

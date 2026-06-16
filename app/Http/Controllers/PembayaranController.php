@@ -50,26 +50,38 @@ class PembayaranController extends Controller
         return back()->with('error', 'Gagal membuat pembayaran. Silakan coba lagi.');
     }
 
-    public function callback(): RedirectResponse
+    public function callback(Request $request): RedirectResponse
     {
-        if (!auth()->check() || auth()->user()->role !== 'mitra') {
-            return redirect('/login');
+        // Cek dari query parameter atau session
+        $invoiceNumber = $request->query('invoice_number');
+        
+        if ($invoiceNumber) {
+            $pembayaran = PembayaranMitra::where('invoice_number', $invoiceNumber)
+                ->where('status', 'pending')
+                ->first();
+
+            if ($pembayaran) {
+                $this->pembayaranService->prosesCallback($pembayaran);
+            }
+        } elseif (auth()->check() && auth()->user()->role === 'mitra') {
+            $mitra = auth()->user()->mitra;
+            $pembayaran = PembayaranMitra::where('mitra_id', $mitra->id)
+                ->where('status', 'pending')
+                ->latest()
+                ->first();
+
+            if ($pembayaran) {
+                $this->pembayaranService->prosesCallback($pembayaran);
+            }
         }
 
-        $mitra = auth()->user()->mitra;
-
-        $pembayaran = PembayaranMitra::where('mitra_id', $mitra->id)
-            ->where('status', 'pending')
-            ->latest()
-            ->first();
-
-        if ($pembayaran) {
-            $this->pembayaranService->prosesCallback($pembayaran);
+        // Redirect ke halaman yang sesuai
+        if (auth()->check()) {
+            $redirectPath = ($pembayaran?->jenis === 'langganan') ? '/mitra/langganan' : '/mitra/pembayaran';
+            return redirect($redirectPath);
         }
 
-        $redirectPath = ($pembayaran?->jenis === 'langganan') ? '/mitra/langganan' : '/mitra/pembayaran';
-
-        return redirect($redirectPath);
+        return redirect('/login');
     }
 
     public function notify(Request $request): JsonResponse

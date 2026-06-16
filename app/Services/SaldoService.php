@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Mitra;
 use App\Models\SaldoMitra;
+use Illuminate\Support\Facades\DB;
 
 class SaldoService
 {
@@ -17,23 +18,27 @@ class SaldoService
      */
     public function cairkan(Mitra $mitra): array
     {
-        abort_if($mitra->saldo < self::MINIMUM_PENCAIRAN, 403, 'Saldo minimum pencairan Rp 50.000');
+        return DB::transaction(function () use ($mitra) {
+            $mitra = Mitra::where('id', $mitra->id)->lockForUpdate()->first();
 
-        $jumlah = $mitra->saldo;
-        $potongan = (int) ceil($jumlah * self::POTONGAN_PERSEN);
-        $diterima = $jumlah - $potongan;
+            abort_if($mitra->saldo < self::MINIMUM_PENCAIRAN, 403, 'Saldo minimum pencairan Rp 50.000');
 
-        SaldoMitra::create([
-            'mitra_id' => $mitra->id,
-            'jenis' => 'pencairan',
-            'jumlah' => $diterima,
-            'keterangan' => "Pencairan Rp " . number_format($jumlah, 0, ',', '.') .
-                " - Potongan 1% (Rp " . number_format($potongan, 0, ',', '.') . ")",
-            'status' => 'pending',
-        ]);
+            $jumlah = $mitra->saldo;
+            $potongan = (int) ceil($jumlah * self::POTONGAN_PERSEN);
+            $diterima = $jumlah - $potongan;
 
-        $mitra->update(['saldo' => 0]);
+            SaldoMitra::create([
+                'mitra_id' => $mitra->id,
+                'jenis' => 'pencairan',
+                'jumlah' => $diterima,
+                'keterangan' => "Pencairan Rp " . number_format($jumlah, 0, ',', '.') .
+                    " - Potongan 1% (Rp " . number_format($potongan, 0, ',', '.') . ")",
+                'status' => 'pending',
+            ]);
 
-        return compact('jumlah', 'potongan', 'diterima');
+            $mitra->update(['saldo' => 0]);
+
+            return compact('jumlah', 'potongan', 'diterima');
+        });
     }
 }

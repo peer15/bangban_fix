@@ -102,6 +102,29 @@
     </div>
 </div>
 
+<!-- Weekly Chart -->
+<div class="bg-white border border-gray-200/60 rounded-xl p-5 mb-5">
+    <div class="flex items-center justify-between mb-4">
+        <div>
+            <h3 class="text-sm font-medium text-gray-900 flex items-center gap-2">
+                <i class="ti ti-chart-bar text-gray-400"></i> Statistik Layanan & Pendapatan Mingguan
+            </h3>
+            <p class="text-[11px] text-gray-500 mt-0.5">Grafik performa pekerjaan Anda selama 7 hari terakhir</p>
+        </div>
+        <div class="flex items-center gap-3 text-[11px]">
+            <span class="flex items-center gap-1.5 text-gray-600">
+                <span class="w-2 h-2 rounded-full bg-[#1d9e75]"></span> Layanan Selesai
+            </span>
+            <span class="flex items-center gap-1.5 text-gray-600">
+                <span class="w-2 h-2 rounded-full bg-[#3b82f6]"></span> Pendapatan (Rp)
+            </span>
+        </div>
+    </div>
+    <div class="relative h-[250px] w-full">
+        <canvas id="mitraWeeklyChart"></canvas>
+    </div>
+</div>
+
 <!-- Two Column: Pesanan Aktif + Rating -->
 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
     <!-- Pesanan Aktif -->
@@ -191,3 +214,125 @@
 </div>
 @endif
 @endsection
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const ctx = document.getElementById('mitraWeeklyChart').getContext('2d');
+    
+    const labels = @json($chartLabels);
+    const counts = @json($chartCounts);
+    const revenues = @json($chartRevenues);
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Layanan Selesai',
+                    data: counts,
+                    backgroundColor: '#1d9e75',
+                    borderRadius: 6,
+                    yAxisID: 'y',
+                    barThickness: 16
+                },
+                {
+                    label: 'Pendapatan (Rp)',
+                    data: revenues,
+                    backgroundColor: '#3b82f6',
+                    borderRadius: 6,
+                    yAxisID: 'y1',
+                    barThickness: 16
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function (context) {
+                            let label = context.dataset.label || '';
+                            if (label) {
+                                label += ': ';
+                            }
+                            if (context.datasetIndex === 1) {
+                                label += 'Rp ' + context.raw.toLocaleString('id-ID');
+                            } else {
+                                label += context.raw;
+                            }
+                            return label;
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        font: {
+                            size: 11
+                        }
+                    }
+                },
+                y: {
+                    type: 'linear',
+                    display: true,
+                    position: 'left',
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.05)'
+                    },
+                    ticks: {
+                        stepSize: 1,
+                        precision: 0,
+                        font: {
+                            size: 11
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Jumlah Layanan',
+                        font: {
+                            size: 11,
+                            weight: 'bold'
+                        }
+                    }
+                },
+                y1: {
+                    type: 'linear',
+                    display: true,
+                    position: 'right',
+                    grid: {
+                        drawOnChartArea: false
+                    },
+                    ticks: {
+                        callback: function (value) {
+                            return 'Rp ' + (value >= 1000 ? (value / 1000) + 'k' : value);
+                        },
+                        font: {
+                            size: 11
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Pendapatan (Rp)',
+                        font: {
+                            size: 11,
+                            weight: 'bold'
+                        }
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+@endpush

@@ -50,7 +50,29 @@ class MitraController extends Controller
             $mitra->update(['is_ready' => !$adaPesananAktif]);
         }
 
-        return view('mitra.dashboard', compact('mitra', 'pesananMasuk', 'totalSelesai', 'pendapatanBulan'));
+        // Statistik mingguan untuk grafik
+        $grafikData = Pesanan::where('mitra_id', $mitra?->id)
+            ->where('status', 'selesai')
+            ->where('created_at', '>=', now()->subDays(6)->startOfDay())
+            ->selectRaw('DATE(created_at) as tanggal, COUNT(*) as jumlah, SUM(total_biaya) as pendapatan')
+            ->groupBy('tanggal')
+            ->orderBy('tanggal', 'asc')
+            ->get();
+
+        $chartLabels = [];
+        $chartCounts = [];
+        $chartRevenues = [];
+
+        for ($i = 6; $i >= 0; $i--) {
+            $date = now()->subDays($i)->format('Y-m-d');
+            $chartLabels[] = now()->subDays($i)->locale('id')->isoFormat('D MMM');
+            
+            $match = $grafikData->firstWhere('tanggal', $date);
+            $chartCounts[] = $match ? (int)$match->jumlah : 0;
+            $chartRevenues[] = $match ? (int)$match->pendapatan : 0;
+        }
+
+        return view('mitra.dashboard', compact('mitra', 'pesananMasuk', 'totalSelesai', 'pendapatanBulan', 'chartLabels', 'chartCounts', 'chartRevenues'));
     }
 
     public function toggleOpen(): RedirectResponse
@@ -125,6 +147,8 @@ class MitraController extends Controller
     {
         $mitra = auth()->user()->mitra;
         abort_if(!$mitra || $mitra->status !== 'aktif', 403);
+        abort_if($mitra->subscription_sampai && $mitra->subscription_sampai->isPast(), 403, 'Langganan sudah expired');
+        abort_if($pesanan->status !== 'mencari_mitra' || $pesanan->mitra_id !== null, 403, 'Pesanan sudah diterima mitra lain');
 
         $pesanan->update([
             'mitra_id' => $mitra->id,
@@ -160,6 +184,8 @@ class MitraController extends Controller
             'status' => 'dibatalkan',
             'mitra_id' => null,
         ]);
+
+        $mitra->update(['is_ready' => true]);
 
         return back()->with('success', 'Pesanan dibatalkan.');
     }

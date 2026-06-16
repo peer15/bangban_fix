@@ -40,6 +40,7 @@
                     ['url' => '/admin/pembayaran', 'match' => 'admin/pembayaran*', 'icon' => 'ti-credit-card', 'label' => 'Pembayaran'],
                     ['url' => '/admin/pencairan', 'match' => 'admin/pencairan*', 'icon' => 'ti-cash', 'label' => 'Pencairan'],
                     ['url' => '/admin/peta', 'match' => 'admin/peta*', 'icon' => 'ti-map-pin', 'label' => 'Peta Mitra'],
+                    ['url' => '/admin/tarif', 'match' => 'admin/tarif*', 'icon' => 'ti-tags', 'label' => 'Tarif Layanan'],
                 ];
             @endphp
             @foreach($navItems as $item)
